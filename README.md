@@ -47,3 +47,7 @@ The Discover BMS and Schneider protection functions are the electrical safety
 authority. OpenHAB provides bounded deterministic automation. Codex, Hexmem,
 PostgreSQL, and the UI must never become the sole safety layer or authorize
 unreviewed physical actions.
+
+## License
+
+Original project material is licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE), identifier `LicenseRef-MITNC-1.0`. Third-party material remains subject to its original license and attribution notices. This change does not revoke permissions granted for previously released versions.
