@@ -39,6 +39,15 @@ from .switch_quality import SWITCH_SOURCES, read_switch_quality
 from .bms_aux_quality import FIELDS as BMS_AUX_FIELDS, read_bms_aux_quality
 
 
+# HOME retired this device partway through December 5 (Denver).
+# The PostgreSQL tables remain available for historical assessments.
+RETIRED_ROOM_ITEMS = {
+    "thermal.indoor_illuminance": "LivingOffice_Shade_Illuminance",
+    "thermal.room_occupancy": "LivingOffice_Shade_Occupancy",
+    "thermal.room_temperature_c": "LivingOffice_Shade_Temperature",
+}
+
+
 REQUIRED_DAILY = {
     "battery.soc_pct",
     "battery.dc_power_w",
@@ -352,6 +361,9 @@ def build_daily_snapshot(
         if resolved.table_name is None:
             continue
         definition = definitions[resolved.canonical_name]
+        if (local_date >= date(2026, 12, 6) and not definition.required
+                and RETIRED_ROOM_ITEMS.get(resolved.canonical_name) == definition.item_name):
+            continue
         if qualified_power and resolved.canonical_name in BOUNDS:
             source_quality.append(assess_power_source_quality(
                 canonical_name=resolved.canonical_name,
