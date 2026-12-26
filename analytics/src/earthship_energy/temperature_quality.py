@@ -22,18 +22,26 @@ def read_north_wall_quality(
     """Fail closed on missing access, identity drift, or incomplete receipts."""
     import psycopg2
     from hourly_temperature_runtime import read_db_config
-    from weather_temperature_config import load_temperature_policies
-    from weather_temperature_history import fetch_temperature_window
+    from weather_temperature_config import load_temperature_receiver_configuration
+    from weather_temperature_history import fetch_temperature_window, fetch_temperature_window_v2
+    from weather_temperature_evidence import sensor_epoch_id
 
-    policies = load_temperature_policies(str(policy_path))
+    policies, epochs = load_temperature_receiver_configuration(str(policy_path))
     policy = policies.get("north_wall")
     if policy is None or policy.model != "AmbientWeather-WH31E" or policy.sensor_id != 193:
         raise ValueError("north-wall receipt policy identity mismatch")
+    # The configured hardware phase selects the reader. Never retry a gap
+    # with another epoch or let a numeric Item authorize freshness.
+    reader = fetch_temperature_window
+    selection = {}
+    if epochs is not None:
+        selection["sensor_epoch"] = sensor_epoch_id(epochs.get("north_wall"))
+        reader = fetch_temperature_window_v2
     config = read_db_config(str(db_config_path))
-    result = fetch_temperature_window(
+    result = reader(
         lambda: psycopg2.connect(**config, connect_timeout=3),
         start=start, end=end, assessed_at=assessed_at,
-        stream="north_wall", policy=policy, include_provenance=True,
+        stream="north_wall", policy=policy, include_provenance=True, **selection,
     )
     duration = (end - start).total_seconds()
     if (result["total_seconds"] != duration
@@ -50,7 +58,8 @@ def read_north_wall_quality(
         "stale_intervals": result["gap_count"],
         "quality": _coverage_quality(coverage),
         "detail": {
-            "policy": "atomic_temperature_evidence_v1",
+            "policy": "atomic_temperature_evidence_v2" if selection else "atomic_temperature_evidence_v1",
+            **selection,
             "freshness_basis": "Weather_Temperature_Evidence_JSON",
             "stream": "north_wall",
             "model": policy.model,

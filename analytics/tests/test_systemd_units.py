@@ -61,7 +61,7 @@ def test_staged_switch_quality_dropin_preserves_current_daily_sources():
     assert 'ExecStart=' in body
     assert '--jdbc-config /home/sat/.config/hex/energy-power-writer.jdbc' in body
     assert '--power-evidence-policy /home/sat/Solar_PV/analytics/config/power-evidence.json' in body
-    assert '--temperature-evidence-policy /home/sat/.config/hex/weather-temperature-policy.json' in body
+    assert '--temperature-evidence-policy /home/sat/.config/hex/weather-temperature-policy-v2.json' in body
     assert '--temperature-evidence-db-config /home/sat/.config/hex/weather-temperature-db.json' in body
     assert '--switch-evidence-policy /home/sat/Solar_PV/analytics/config/switch-evidence.json' in body
     assert '--switch-evidence-db-config /home/sat/.config/hex/energy-power-reader.jdbc' in body
