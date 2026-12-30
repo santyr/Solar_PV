@@ -13,8 +13,21 @@
 - PostgreSQL owns quantitative history.
 - Codex is the supervisory analysis and engineering agent.
 - Hexmem owns durable semantic conclusions, not telemetry or authorization.
-- earthship-ui is the operator presentation and bounded-request surface.
+- earthship-ui owns household forecasting, operator presentation and bounded requests.
 - Avalon/Bitaxe mining is dormant and has no active energy-policy role.
+
+## Shared solar forecasting on HOME
+
+Start with the [HOME agent prompt](https://github.com/santyr/earthship-ui/blob/main/docs/plans/earthship-solar/HOME-Earthship-Solar-Agent-Prompt.txt)
+and the [master goal](https://github.com/santyr/earthship-ui/blob/main/docs/plans/earthship-solar/Earthship-Solar-Thermal-PV-and-Shades-Master-Goal.md)
+in `santyr/earthship-ui`. Use its section 9 for implementation and progress.
+Keep the shared WeatherNext sunlight calculation in that repository. Both PV
+and passive heating consume the same forecast. Do not start a second model,
+provider fetch or scheduler in Solar_PV.
+
+Here, verify the [electrical measurement boundaries](docs/operations/pv-forecasting.md)
+and [cross-repository contract](docs/architecture/cross-repo-contracts.md#shared-solar-forecast-plan).
+Keep proposed behavior separate from verified deployment and live outcomes.
 
 ## Source-of-truth order
 

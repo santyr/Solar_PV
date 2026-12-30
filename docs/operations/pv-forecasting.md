@@ -1,8 +1,60 @@
 # PV forecasting and measurement boundaries
 
-Current checkpoint: **2026-10-15**. This document records engineering meaning
-and operating interpretation; the forecasting implementation is in
-`earthship-ui`.
+## Shared WeatherNext plan
+
+**30 December 2026 · Implementation belongs in `santyr/earthship-ui`.**
+Start with the [HOME agent prompt](https://github.com/santyr/earthship-ui/blob/main/docs/plans/earthship-solar/HOME-Earthship-Solar-Agent-Prompt.txt)
+and follow the [master goal](https://github.com/santyr/earthship-ui/blob/main/docs/plans/earthship-solar/Earthship-Solar-Thermal-PV-and-Shades-Master-Goal.md).
+Sections 3 and 4 define the shared sunlight model and PV response. Section 9
+tracks delivery. This is the planned integration. Verify the selected runtime
+and its original forecast evidence on HOME before describing it as deployed.
+
+### One sunlight calculation per forecast
+
+Use the existing WeatherNext intake and sensors. For each household issue,
+reconstruct direct and diffuse sunlight once for each source interval and
+scenario, upstream of both uses. Preserve the original near-term and extended
+run selection, UTC intervals, site geometry, terrain, uncertainties and fallback
+flags. Retain raw and terrain-adjusted radiation. Neither consumer should apply
+the mountain mask or a cloud correction a second time.
+
+Project the shared sunlight onto the two surfaces with one projection routine.
+Reuse each result across all downstream comparisons and shade schedules.
+
+| Surface | Orientation | Separate response |
+|---|---|---|
+| PV array | 165° azimuth, 57.4° tilt | Panel temperature, DC conversion and array losses determine potential. Controller limits, loads and battery acceptance determine capture. |
+| Front glass | 165° azimuth, 64.5° tilt | Angle-dependent glass gain and shade state determine admitted heat. Thermal mass, ventilation and losses shape the indoor response. |
+
+Keep electrical generation and thermal gain in separate accounts. The
+station's lux-derived light estimate can help check timing. A PV-specific
+calibration, a clipped controller reading or a full battery must never
+reduce the common sunlight supplied to the thermal branch.
+
+### How HOME should check the forecast
+
+1. Replay a confirmed issue using its original inputs. Compare a clear day
+   with a cloudy or charge-limited day. Pair the PV and thermal projections
+   by issue, shared solar resource, scenario and overlapping intervals.
+   Use the same data on the overlap even if one forecast extends further.
+2. Compare available array DC against eligible, unconstrained MPPT input
+   intervals. Check headroom, charge phase, clipping and coverage. A low
+   reading during curtailment cannot establish that sunlight was scarce.
+3. Compare accepted input and controller output against their own meters.
+   Account separately for conversion, AC demand, battery-terminal flow,
+   other charging sources and gauge SoC. Report unexplained differences
+   explicitly. Check overnight minimum SoC and time to recovery.
+4. Replay the same weather with different initial battery charge. Capture
+   can change while available DC and unshaded heat stay fixed. A different
+   shade schedule must leave common sunlight and PV potential unchanged.
+5. Report matched hours, missing data, bias and absolute errors by horizon
+   and charging regime. Keep retrospective weather substitutions separate
+   from the forecasts issued before observations arrived.
+
+See the [shared solar contract](../architecture/cross-repo-contracts.md#shared-solar-forecast-plan)
+for ownership and the [forecast analytics guide](current-forecast-analytics-v5.md)
+for the existing acquisition boundary. This plan does not change a live
+reader, timer, schema, controller setting or automation permission.
 
 ## Array and load configuration
 
@@ -64,6 +116,10 @@ Evidence and integration boundaries are in
 `earthship-ui/docs/operations/2026-10-15-terrain-horizon-diagnosis.md`.
 
 ## Current implementation and remaining work
+
+**Historical record beginning 15 October 2026.** The following evidence and
+remaining-work statements describe the earlier implementation. Consult the
+current selection on HOME and the shared plan above for new work.
 
 `earthship-ui/openhab/household-pv-system.json` retains source-bound geometry
 configuration for the deployed provisional observer. The power-flow observer separates

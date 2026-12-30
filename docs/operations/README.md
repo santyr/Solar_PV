@@ -2,7 +2,7 @@
 
 - [OpenHAB energy monitoring](openhab-energy-monitoring.md)
 - [Energy analysis runbook](energy-analysis-runbook.md)
-- [PV forecasting and measurement boundaries](pv-forecasting.md)
+- [Shared WeatherNext plan and PV measurement boundaries](pv-forecasting.md#shared-weathernext-plan)
 - [Codex energy review workflows](codex-review-workflows.md)
 - [Scheduled energy jobs](scheduled-jobs.md)
 - [Stage 3 production validation](../audit/stage3-production-validation.md)

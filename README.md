@@ -21,6 +21,17 @@ operations.
 | Operator UI | earthship-ui |
 | Mining / discretionary-load policy | None active |
 
+## Shared solar forecast for HOME
+
+The [master goal](https://github.com/santyr/earthship-ui/blob/main/docs/plans/earthship-solar/Earthship-Solar-Thermal-PV-and-Shades-Master-Goal.md)
+and [HOME agent prompt](https://github.com/santyr/earthship-ui/blob/main/docs/plans/earthship-solar/HOME-Earthship-Solar-Agent-Prompt.txt)
+live in `earthship-ui`. The plan uses one WeatherNext sunlight forecast for
+the 57.4° PV array and the 64.5° glazing. Solar_PV defines the electrical
+measurements used to check generation, battery recovery and curtailment.
+
+See the [forecasting plan and validation checks](docs/operations/pv-forecasting.md#shared-weathernext-plan)
+before comparing an issued forecast with meter data.
+
 ## Canonical documents
 
 - [Current system](docs/architecture/current-system.md)

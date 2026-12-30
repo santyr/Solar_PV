@@ -325,6 +325,28 @@ activation receipts. Roll back the publisher before removing reader support;
 never prune or relabel qualified revisions as part of a contract rollback.
 
 
+## Shared solar forecast plan
+
+**Planned interface, 30 December 2026.** The [earthship-ui master goal](https://github.com/santyr/earthship-ui/blob/main/docs/plans/earthship-solar/Earthship-Solar-Thermal-PV-and-Shades-Master-Goal.md)
+owns implementation scope. Consult the [PV forecasting guide](../operations/pv-forecasting.md#shared-weathernext-plan)
+for the paired replay and electrical acceptance checks.
+
+- `earthship-ui` selects WeatherNext inputs and owns one site sunlight
+  calculation. Its PV and glazing consumers use the same immutable resource
+  and scenario on every overlapping interval. Plane-specific effects stay
+  downstream. The UI displays issued values.
+- `Solar_PV` owns the electrical inventory, measurement definitions and
+  analytics checks. Consume published forecasts with their original evidence.
+  Do not fetch WeatherNext or reconstruct sunlight in the analytics reader.
+- For a future joint comparison, retain the parent issue, `solar_resource_id`,
+  scenario, source intervals, model versions, validity and coverage. A missing
+  or mismatched reference makes the joint comparison unavailable. Independently
+  valid legacy products retain their original meaning and expiry.
+- Treat these as planned fields. Preserve existing payloads, original hashes,
+  meter boundaries and historical readers. Any schema change needs a versioned
+  producer and compatible readers before activation. Forecast availability
+  confers no authority to operate equipment.
+
 ## Forecast detail input boundary
 
 `Solar_PV` forecast snapshot capture supports exactly integer versions 1 and 2
