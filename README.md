@@ -3,6 +3,8 @@
 Canonical engineering knowledge base for the installed electrical system,
 its telemetry, operating boundaries, completed projects, and long-term plan.
 
+The [Earthship physical reference](https://github.com/santyr/earthship) connects this electrical inventory with [passive solar heating](https://github.com/santyr/earthship/blob/main/energy/passive-solar.md), water and household demand. Electrical measurement boundaries remain here.
+
 Start with [the current-system document](docs/architecture/current-system.md).
 Historical AGM material is deliberately separated from current lithium
 operations.
