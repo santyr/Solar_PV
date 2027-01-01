@@ -26,8 +26,8 @@ The site wiring diagram and source-specific switching sequence are still open.
 - [ ] Check rack support, lifting assistance, added 3U module and 2U
       combiner space, service clearance, connector bend radius and factory
       cable reach. Verify the actual mounting system against §8 of 805-0055.
-- [ ] Compare build dates and firmware with Discover. Arrange a compatible
-      means of separately charging the incoming module before the outage.
+- [ ] Compare build dates and firmware with Discover. Select the initial
+      charge method and confirm power for monitoring before the outage.
       Do not connect a partly charged module to the bank to equalize it.
 
 ## 2. Check fit and complete the second order
@@ -79,24 +79,39 @@ The site wiring diagram and source-specific switching sequence are still open.
 
 ### Initial charge
 
-Keep the house on the original four-module bank with its existing settings
-until shutdown. Keep module five electrically separate from the common
-DC bus and the live LYNK network during preparation.
+The owner reports that in 2026 the three incoming modules read **63%**
+and the single working module was charged to match before all four were
+brought online. The [roadmap](../architecture/long-term-system-roadmap.md)
+records module four operating alone while cables were pending. Exact
+voltage spread, switching order and temporary settings are unverified.
+Preserve this as operating history. For this expansion use the full-charge
+procedure in Discover 805-0043 §9.7, including its warning on p. 28.
 
-- [ ] Arrange a supplier bench charge or borrow/rent a compatible standalone
+**Choose one path before disturbing the four-module bank.**
+
+- [ ] **Existing MPPT.** Complete the [MPPT-only worksheet](mppt-fifth-module.md).
+      Proceed only after its checks pass. This requires an outage. The XW
+      cannot run the house from module five during this procedure.
+- [ ] **Independent charger.** Keep the original bank and controls in
+      service and keep module five off their DC and LYNK networks.
+      Arrange a supplier bench charge or borrow/rent a compatible standalone
       charger with the correct protected harness. Verify the exact charger,
       profile, termination, current limit, protective devices and temperature
       limits against 805-0043 §§3 and 10 for **one** heated module. A generic
-      48 V label is insufficient. If unavailable, postpone the changeover.
+      48 V label is insufficient. Postpone if neither path is ready.
 - [ ] If powering the separate charger from house AC, use surplus daytime
       solar, allow for conversion losses and keep reserve for the house.
       Example at 50% initial SOC, approximately 2.56 kWh must be stored
       before losses or heating. Allow extra time for termination and
       balancing. Verify full charge and no faults on the new module.
-- [ ] Let the original four recharge normally to full. Verify each module,
-      not just aggregate SOC. If either side is lower, finish charging it
-      separately. If either side falls back before installation, recheck
-      and top up separately as needed. Never join at a shared partial SOC.
+
+**Both paths**
+
+- [ ] Verify each original module is full. For the MPPT path, charge the
+      four before isolation and recheck after charging module five. For an
+      independent charger, finish the original bank under normal solar
+      operation. If a group falls back, keep it separate until fully
+      charged. Never join at a shared partial SOC.
 - [ ] With charging and loads removed under the approved outage procedure,
       verify all five full and compare individual module voltages under
       equivalent conditions using a suitable calibrated meter and the
@@ -111,8 +126,7 @@ and a single module, disconnect the last battery under charge or load, or
 use parallel current to equalize modules. Discover recommends two AES
 modules for the XW Pro 6848 NA. A different Ah setting cannot supply the
 missing surge capacity. Loss of the bank during charging risks a voltage
-spike. A one-module PV-only setup would require a separately validated
-isolated design and is outside this procedure.
+spike. The linked worksheet addresses an isolated, charge-only configuration.
 
 ### Final checks and outage
 
@@ -146,11 +160,11 @@ Schneider equipment, other fuse holders or the Lynx.
       revisions. Quick Stack §7 stages modules 30 seconds apart with a
       fault check at each step. Resolve any ambiguity in breaker versus
       BMS key order with Discover before startup (805-0043 §§6.2 and 9.7).
-- [ ] Once five modules are verified and before normal operation, check
-      XW Pro **Battery Bank Capacity** and MPPT 60-150 **Battery Capacity**
-      in Insight. Where manually configured, change 400 to 500 Ah on
-      both. Confirm persisted readback and LYNK II agreement. Preserve
-      charge limits, voltage settings and cutoff unless separately reviewed.
+- [ ] Before enabling normal operation, verify five modules on LYNK II.
+      In the installed direct Xanbus configuration, confirm the BMS
+      reports **500 Ah** to the XW Pro. Set MPPT Battery Capacity to
+      **500 Ah** and restore its reviewed normal charge-rate limit.
+      Verify both after Apply. Stop on stale limits or an incorrect count.
       If reverting to four, restore the saved four-module settings and
       verify before resuming. Do not change the software epoch on a test.
 
@@ -174,8 +188,8 @@ Schneider equipment, other fuse holders or the Lynx.
 - [Discover battery manual, §9.7](https://discoverenergysys.com/s4x_files/resources/des-aes-rackmount-user-manual.pdf)
 - [Discover combiner manual 805-0055](https://discoverenergysys.com/s4x_files/resources/805-0055-aes-rackmount-battery-module-com.pdf)
 - [Schneider XW Pro NA installation guide](https://solar.se.com/us/wp-content/uploads/sites/7/2021/10/XW-Pro-NA-Installation-Guide_990-91228.pdf)
-- [Schneider MPPT 60 150 installation guide](https://solar.se.com/eu/wp-content/uploads/sites/4/2023/03/Conext-MPPT-60-Solar-Charge-Controller-Installation-Guide990-9546.pdf)
+- [Schneider MPPT 60 150 installation guide](https://solartown.com/content/Conext-MPPT-60-Solar-Charge-Controller-Installation-Guide990-9546.pdf)
 - [Quick Stack 805-0056, §§6–7](https://discoverenergysys.com/s4x_files/resources/805-0056-aes-rackmount-quick-stack-rack-manual.pdf)
 - [Discover minimum bank for Schneider](https://docs.discoverenergysys.com/805-0033-lynk-ii-installation-manual/release/minimum-battery-system-capacity-3)
-- [XW Pro settings](https://docs.discoverenergysys.com/805-0033-lynk-ii-installation-manual/release/xw-pro-inverter-configuration)
-- [MPPT settings](https://docs.discoverenergysys.com/805-0033-lynk-ii-installation-manual/release/mppt-solar-charge-controller-configuration-1)
+- [XW Pro settings](https://docs.discoverenergysys.com/805-0033-lynk-ii-installation-manual/release/xw-xw-pro-inverter-configuration)
+- [MPPT settings](https://docs.discoverenergysys.com/805-0033-lynk-ii-installation-manual/release/mppt-solar-charge-controller-configuration)

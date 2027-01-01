@@ -166,7 +166,8 @@ five battery branches. The house has no generator connection. The target
 adds 4.608 kWh nominal DC above the 10% operating floor from full.
 For owner installation, obtain the module, combiner and racks first.
 Check fit and measure protected feeders to the retained Lynx before
-ordering cables. Charge the fifth module separately. Keep four modules
+ordering cables. Evaluate [isolated MPPT charging](../operations/mppt-fifth-module.md)
+or a separate charger for module five. Keep four modules
 as the operating baseline until successful commissioning. The [five-module expansion plan](../operations/five-module-expansion.md)
 covers procurement, outage preparation, commissioning and reporting.
 

@@ -39,8 +39,11 @@ would disturb live equipment or its supports.
 | 950-0049 combiner with breakers | 1 | Exclude NB. Verify six fused factory cable pairs, two 250 A poles and mounting hardware. |
 | 950-0050 Quick Stack bracket sets | 2 | One per new unit. Confirm combiner fit and deduct any bundled sets. |
 
-Arrange [separate charging](five-module-installation.md#initial-charge) before
-the cutover. Defer custom cables, lugs and feeder protection purchases
+Evaluate the [MPPT-only charging option](mppt-fifth-module.md) before
+buying a charger. It requires a planned outage, a verified independent
+Xanbus supply and live control with the XW isolated. If any condition
+is unresolved, use the [independent charger option](five-module-installation.md#initial-charge).
+Neither option places the house on module five alone. Defer custom cables, lugs and feeder protection purchases
 until the layout and electrical design are checked.
 
 The [battery box record](../projects/completed/discover-battery-upgrade.md)
