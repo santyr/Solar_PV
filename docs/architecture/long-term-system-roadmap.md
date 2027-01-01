@@ -164,8 +164,10 @@ The preferred strategy is therefore:
 Plan one matching 48-48-5120-H and the breaker-equipped 950-0049 for all
 five battery branches. The house has no generator connection. The target
 adds 4.608 kWh nominal DC above the 10% operating floor from full.
-Keep the existing bank as the operational baseline until the installer
-and operator verify the new system. The [five-module expansion plan](../operations/five-module-expansion.md)
+For owner installation, obtain the module, combiner and racks first.
+Check fit and measure protected feeders to the retained Lynx before
+ordering cables. Charge the fifth module separately. Keep four modules
+as the operating baseline until successful commissioning. The [five-module expansion plan](../operations/five-module-expansion.md)
 covers procurement, outage preparation, commissioning and reporting.
 
 ---

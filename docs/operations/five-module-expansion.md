@@ -26,47 +26,63 @@ The owner intends to install the system. Use the [owner installation checklist](
 for site measurements, protection review and commissioning. Both manufacturers
 specify qualified personnel for electrical work.
 
-## Before ordering
+## Stage 1 — buy the hardware and check fit
 
-1. **Module match.** Request one heated 48-48-5120-H (900-0067). Have Discover or
-   its authorized supplier check existing serials, build dates, firmware,
-   health and proposed new stock for parallel expansion and warranty
-   coverage. Keep identifiers private. Obtain a matching and balancing
-   procedure. The manual's same-age replacement note supplies no numeric
-   EFC cutoff for expansion. Start this check now.
-2. **Combiner.** Specify 950-0049 with breakers. Exclude the NB variant.
-   Confirm six factory 3 AWG cable pairs, six 100 A fast branch fuses
-   (20 kAIC), and two 250 A breaker poles (65 VDC, 25 kAIC) against the
-   delivered revision. Five branches use the standard kit. No expansion kit
-   or extra 950-0074 pair is budgeted. Have the installer follow manual
-   §7.3 for removal of the unused sixth pair before mounting. Retain the
-   removed parts and existing M8 sets separately.
-3. **Fit.** Verify space and load rating for the added module and 2U
-   combiner, suitable rack support, clearances, cable bend radius, strain
-   relief and actual factory cable reach to every module. Existing 2 m
-   M8 cable reach does not demonstrate fit. Resolve layout before ordering.
-4. **Installed quote.** Include freight, mounting supports, grounding,
-   network cable, power-conversion conductors and lugs, output fuses and holders,
-   permits, any specialist support, commissioning and outage provisions. Obtain
-   the complete cost before committing funds.
+The owner will carry out the installation. Use qualified help for any
+work outside the owner's electrical training. Keep the four-module system
+in service during preparations. Plan a separate outage for any work that
+would disturb live equipment or its supports.
 
-## Electrical design review
+| First order | Quantity | Check before ordering |
+|---|---:|---|
+| Heated AES 48-48-5120-H (900-0067) | 1 | Confirm build date, firmware, compatibility and warranty for expansion with Discover. Keep serials private. |
+| 950-0049 combiner with breakers | 1 | Exclude NB. Verify six fused factory cable pairs, two 250 A poles and mounting hardware. |
+| 950-0050 Quick Stack bracket sets | 2 | One per new unit. Confirm combiner fit and deduct any bundled sets. |
 
-Have a qualified installer document an as-built survey and proposed
-one-line diagram. Replace the Lynx battery-branch function with the
-combiner. Determine whether any downstream distribution is needed for the
-Schneider XW Pro 6848, MPPT 60-150 and other DC equipment. Trace all
-existing feeds, disconnects, overcurrent devices, grounding and sensing.
-The [four-branch MEGA proposal](lynx-power-in-m8-mega-fuse-conversion.md)
-is superseded for expansion. Verify present protection independently.
+Arrange [separate charging](five-module-installation.md#initial-charge) before
+the cutover. Defer custom cables, lugs and feeder protection purchases
+until the layout and electrical design are checked.
 
-Check available fault current, DC interrupt ratings, coordination,
-conductor ampacity, terminal compatibility and equipment-specific
-protection. Verify each breaker pole's permitted use. Do not assign
-500 A to a single circuit or assume a 250 A breaker protects the MPPT
-branch. Confirm the manufacturer's LYNK network arrangement, shutdown
-behavior and Schneider closed-loop limits. Retain existing protection
-until the replacement design has been reviewed.
+The [battery box record](../projects/completed/discover-battery-upgrade.md)
+gives 48 × 36 × 24 inches. A nominal three-level stack at 7.05 inches per
+level leaves about 2.85 inches overhead. Check the actual lid, side spacing,
+rear bends, support and anchoring. Allow at least 1.75 inches above and on
+both sides per Quick Stack §6. Check the two stacks separately.
+
+The preferred trial layout adds module five above the left pair and the
+combiner above the right pair. **Top placement is a fit check only.** Discover
+805-0056 §6.2 specifies middle placement. Obtain Discover confirmation
+for a split layout and any top mounting. If top mounting is unsupported,
+evaluate the middle of the right stack with a module above and below.
+If neither split arrangement is supported, redesign before proceeding.
+Check every factory lead to its actual connector, especially bottom left.
+Do not move energized stacks or leave unsecured hardware on the live bank.
+
+## Stage 2 — measure, review protection, then order feeders
+
+Keep the Lynx Power In M8 as the proposed downstream bus so the existing
+4/0 inverter cables can stay in place. All five battery branches go to
+the combiner. No direct battery branch remains on the Lynx. Trace the
+XW, MPPT, shunts, returns, grounds and other feeds on the as-built diagram.
+Verify whether the Lynx was modified and whether its terminals and cover
+accept the proposed lugs. The [MEGA proposal](lynx-power-in-m8-mega-fuse-conversion.md)
+is superseded for expansion.
+
+Use the [measurement checklist](five-module-installation.md#feeder-measurements).
+The previous 48-inch positive path and 36-inch negative path were budget
+estimates for middle placement. Discard them as order dimensions. Confirm
+circuit count and cable gauge before fabricating anything. The combiner
+manual calls for balanced loading across its two breaker poles. Do not
+bridge the poles or assume a single feeder is approved. Verify the proposed
+common bus arrangement with Discover.
+
+Resolve the [existing PDP interrupt-rating uncertainty](../architecture/current-system.md)
+for the five-module fault contribution. Verify current limiting, protection
+coordination, terminal ratings, cable ampacity and the independent MPPT
+protection. Include DC-rated output fuses near the combiner per §7.4.
+Branch fuses and the 250 A poles do not resolve these checks. Order the
+measured assemblies, holders, fuses, strain relief, ground and communications
+parts only after this review. Keep the old cables and a rollback diagram.
 
 ## Outage and acceptance
 
@@ -75,7 +91,7 @@ until the replacement design has been reviewed.
   temporary power where needed or defer the cutover. Preserve local
   configuration backups and a documented safe restoration plan accessible
   with HOME offline. No generator transfer path is assumed.
-- Have the installer follow the current manuals for isolation, module
+- Follow the current manuals for isolation, module
   matching, unused cables, mounting, protection, torque, networking and
   startup. Require documented inspection and a safe fallback if any check
   fails. No live work or automatic control changes are authorized here.
