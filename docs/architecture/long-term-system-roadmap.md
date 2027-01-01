@@ -3,14 +3,14 @@
 **Status:** Living planning document  
 **Planning horizon:** 2026–2040+  
 **Last updated:** 2027-01-01  
-**Revision note:** Refined the winter storage decision and recovery criteria.
+**Revision note:** Plan a fifth AES module and the 950-0049 combiner without generator backup.
 
 **Companion documents:**
 - [Current system](current-system.md) — verified installed-system baseline
 - [Battery Upgrade Record](../projects/completed/discover-battery-upgrade.md) — Discover AES hardware design and installation record
 - [LYNK II Deployment Record](../projects/completed/lynk2-deployment.md) — Schneider/Discover closed-loop commissioning
 - [openHAB Cutover Record](../projects/completed/openhab-lithium-cutover.md) — monitoring and automation migration
-- [Lynx M8 MEGA-fuse conversion](../operations/lynx-power-in-m8-mega-fuse-conversion.md) — in-progress operator project and DC protection verification gates
+- [Lynx M8 MEGA-fuse conversion](../operations/lynx-power-in-m8-mega-fuse-conversion.md) — earlier proposal and DC protection checks
 
 ---
 
@@ -117,7 +117,8 @@ Historically, the site has had relatively few events requiring two or more days 
 
 ### Winter validation checkpoint
 
-Keep four modules as the planning baseline. Review each completed winter
+Use four modules for current operation and five for expansion planning.
+Allow no generator support. Review each completed winter
 month and reassess after March. A high share of days reaching 99% can hide
 a long interval between charges. A low morning reading followed by a rapid
 recharge poses a different problem from declining reserves across several days.
@@ -126,13 +127,10 @@ Use the [winter review procedure](../operations/codex-review-workflows.md#winter
 to distinguish those cases. Include the effort required to defer loads and
 review module current sharing and cell-voltage spread where available.
 
-Study a fifth module if deficits repeatedly approach the operating floor,
-recovery slows under comparable conditions, or managing demand becomes
-burdensome. Replay the same storm and subsequent recharge with four and
-five modules, including deferred work when it resumes. Compare minimum
-reserve, unmet essential demand and time to recover. Extra storage helps
-only to the extent that it can be charged. Keep electrical expansion checks
-separate from the capacity decision.
+The operator selected the [five-module expansion plan](../operations/five-module-expansion.md) for resilience.
+Keep measuring how often loads are deferred and how quickly the bank
+recovers. Compare like storm sequences and include deferred work when it
+resumes. Split winter results at commissioning if capacity changes.
 
 ---
 
@@ -161,20 +159,14 @@ The preferred strategy is therefore:
 - conservative low-SOC reserve
 - full use of available capacity when weather requires it
 
-### Future expansion rule
+### Selected expansion
 
-The current four battery branch positions on the installed Lynx Power In M8
-are occupied. The operator's October 2026 MEGA-fuse modification is a
-four-branch protection project, **not** a new distribution-capacity
-expansion. A fifth/sixth AES module requires a separately verified busbar,
-fusing, cabling, fault-current, and BMS design. Evaluate severe multi-day
-storm risk against the **10% SoC operational load-loss threshold** and
-forecast-aware load curtailment, rather than assuming sunny-day usage or a
-higher reserve cutoff. See [fuse-conversion status](../operations/lynx-power-in-m8-mega-fuse-conversion.md).
-
-If an additional 48-48-5120 module is considered while the current bank is still young, the age mismatch should remain small because the existing batteries are accumulating very little cycle wear. Expansion should still follow Discover's then-current requirements for model compatibility, firmware, SOC/voltage matching, cabling, and commissioning.
-
-Once the bank is materially older, expansion with a new module should be reconsidered against complete bank replacement with the best current technology.
+Plan one matching 48-48-5120 and the breaker-equipped 950-0049 for all
+five battery branches. The house has no generator connection. The target
+adds 4.608 kWh nominal DC above the 10% operating floor from full.
+Keep the existing bank as the operational baseline until the installer
+and operator verify the new system. The [five-module expansion plan](../operations/five-module-expansion.md)
+covers procurement, outage preparation, commissioning and reporting.
 
 ---
 
@@ -276,7 +268,7 @@ a drop-in solution or automatically safe in the available Lynx
 enclosure. Read the [engineering review](../operations/lynx-power-in-m8-mega-fuse-conversion.md)
 before procurement.
 
-### Near-term Lynx Power In M8 fusing — preserve existing equipment
+### October 2026 Lynx proposal — superseded for expansion
 
 The operator reported on **2026-10-26** that the installed **Lynx Power In M8**
 is being adapted for **four Victron CIP138125020 125 A / 80 V MEGA branch
@@ -285,7 +277,7 @@ the stated **nuts/bolts/washers cost**, not a verified completed-project
 cost. This replaces an assumed near-term **Lynx Distributor purchase** with
 a targeted reuse effort; it does not change the inverter migration horizon.
 
-The modification is **in progress**, with no verified as-built or
+The last report described work in progress, with no verified as-built or
 commissioning evidence. The detailed 2026-10-26 engineering review confirms
 the **125 A / 80 V nominal ratings suit anticipated operating current and
 voltage**, but **DOES NOT establish the CIP138125020's DC breaking/interrupt
@@ -592,7 +584,7 @@ Trigger review for:
 
 ### 2026–2027 — Establish the lithium baseline
 
-- Operate the four-module Discover bank through a complete winter
+- Review winter performance separately for each commissioned battery configuration
 - Validate predicted winter SOC lows
 - Quantify multi-day deficit frequency
 - Preserve per-module LYNK data where practical
@@ -694,7 +686,7 @@ Vendor ecosystem should remain a consideration, but **architecture should outran
 
 As of August 2026:
 
-- **Four Discover modules appear sufficient.** There is no present operational case for adding a fifth module.
+- **Plan five Discover modules and the 950-0049** for reserve during prolonged low production. Four remain installed.
 - The bank is cycling so lightly that **calendar life should dominate cycle wear**.
 - A **~12–18 year useful-life planning range** remains reasonable for the Discover bank, but **the Schneider electronics have an earlier external deadline: end of standard service in April 2035**.
 - The most likely migration order is therefore **inverter/MPPT/gateway first, battery bank later**.
@@ -725,7 +717,7 @@ Update it when:
 - measured battery SOH/capacity changes materially
 - the array is modified or expanded
 - Schneider hardware is replaced
-- a fifth battery is seriously considered
+- the five-module design is approved or commissioned
 - a future inverter ecosystem is selected
 - local AI energy-management work begins
 - a new battery chemistry reaches compelling residential/off-grid maturity

@@ -4,6 +4,9 @@
 
 - The installed bank is four Discover AES Rackmount 48-48-5120 modules in
   parallel: 400 Ah and 20.48 kWh nominal.
+- The generator has no house connection. Assume zero generator backup or
+  charging. The [fifth module and 950-0049](docs/operations/five-module-expansion.md)
+  are planned only. Keep live capacity tied to the verified hardware epoch.
 - Discover LYNK II provides closed-loop Xanbus integration to a Schneider XW
   Pro 6848, MPPT 60-150, and InsightHome/InsightLocal.
 - The PV array is 12 Qcells 350 W modules (4.2 kW DC), installed with the XW

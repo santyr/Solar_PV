@@ -1,8 +1,13 @@
 # Lynx Power In M8 — four-branch MEGA fuse conversion
 
 **Recorded:** 2026-10-26  
-**Status:** Operator-reported modification **in progress**; no as-built photo, electrical verification, or commissioning receipt yet.  
+**October status:** Operator-reported modification **in progress**; no as-built photo, electrical verification, or commissioning receipt yet.  
 **Classification:** Modification of existing DC distribution hardware, **not** a Lynx Distributor purchase or an inverter-system migration.
+
+**2027-01-01 planning update.** The [five-module plan](five-module-expansion.md)
+selects factory battery distribution. The October status below describes
+the earlier four-branch proposal. Verify existing protection independently
+while it remains in service.
 
 ## Intent and existing topology
 

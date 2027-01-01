@@ -7,6 +7,7 @@
 - [Scheduled energy jobs](scheduled-jobs.md)
 - [Stage 3 production validation](../audit/stage3-production-validation.md)
 - [Stage 5 production validation](../audit/stage5-production-validation.md)
+- [Five-module expansion and 950-0049 combiner](five-module-expansion.md)
 - [Maintenance](maintenance.md)
 - [Recovery and backup](recovery-and-backup.md)
 

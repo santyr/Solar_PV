@@ -18,18 +18,23 @@ bank is 400 Ah / 20.48 kWh nominal. Discover BMS limits and protection are
 authoritative. Schneider devices provide inversion, charging, supervisory
 protection, and local telemetry.
 
-## DC distribution fuse conversion — operator project (2026-10-26)
+**Operator confirmation, 2027-01-01.** The generator is not wired into the
+house. Credit no generator supply or generator charging in household
+autonomy, recovery or maintenance plans. The [five-module expansion plan](../operations/five-module-expansion.md)
+is pending. Preserve the installed topology and capacity until verified.
+
+## DC distribution fuse conversion — October 2026 record
 
 The installed DC bus is a **Victron Lynx Power In M8** (LYN020102000):
 four occupied front battery connections, with the Schneider inverter's
 existing 4/0 cables on a side bus connection as recorded in the completed
-Discover upgrade. The operator is **modifying that existing Power In** to
+Discover upgrade. In October the operator reported modifying the Power In to
 hold four **Victron CIP138125020 125 A / 80 V MEGA fuses** on the individual
 positive battery branches using a published community conversion approach.
 The operator reports **under $8 for nuts, bolts and washers**. Fuse acquisition
 cost and final all-in cost have not been separately verified.
 
-**Evidence boundary:** modification is *in progress*, not yet verified
+**Evidence boundary:** modification was last reported in progress, never verified here as
 installed/energized or signed off as adequate DC fault protection. Exact
 125 A / 80 V fuse breaking capacity, combined parallel-bank prospective
 fault current, breaker/fuse coordination, terminal torque, modified enclosure

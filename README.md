@@ -15,13 +15,20 @@ operations.
 | BMS gateway | Discover LYNK II |
 | Inverter | Schneider XW Pro 6848 |
 | MPPT | Schneider MPPT 60-150 |
-| DC distribution | Victron Lynx Power In **M8**; four MEGA-fuse branch modification **in progress**, not commissioned |
+| DC distribution | Victron Lynx Power In **M8** (installed). Discover 950-0049 planned |
 | Automation | OpenHAB |
 | Data | PostgreSQL |
 | AI manager | Codex |
 | Durable memory | Hexmem |
 | Operator UI | earthship-ui |
 | Mining / discretionary-load policy | None active |
+
+## Planned battery expansion
+
+The generator has no house connection. Allow zero generator support for
+household loads or battery recovery. The [five-module expansion plan](docs/operations/five-module-expansion.md)
+targets 25.60 kWh and a Discover 950-0049 combiner. Continue to use the
+installed 20.48 kWh for live estimates until commissioning.
 
 ## Shared solar forecast for HOME
 
@@ -37,7 +44,7 @@ before comparing an issued forecast with meter data.
 ## Canonical documents
 
 - [Current system](docs/architecture/current-system.md)
-- [Lynx Power In M8 fuse-conversion record](docs/operations/lynx-power-in-m8-mega-fuse-conversion.md) — operator project, under-$8 fastener budget, outstanding fault-current checks
+- [Lynx Power In M8 fuse-conversion record](docs/operations/lynx-power-in-m8-mega-fuse-conversion.md) — prior proposal and unresolved protection checks
 - [Energy data architecture](docs/architecture/energy-data-architecture.md)
 - [Codex energy management](docs/architecture/codex-energy-management.md)
 - [Cross-repository contracts](docs/architecture/cross-repo-contracts.md)
