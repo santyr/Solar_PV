@@ -11,7 +11,7 @@ operations.
 
 | Layer | Current implementation |
 |---|---|
-| Battery | 4 × Discover AES Rackmount 48-48-5120 |
+| Battery | 4 × Discover AES Rackmount 48-48-5120-H |
 | BMS gateway | Discover LYNK II |
 | Inverter | Schneider XW Pro 6848 |
 | MPPT | Schneider MPPT 60-150 |

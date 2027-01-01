@@ -28,7 +28,7 @@ The working assumption is that the present Discover battery bank and Schneider p
 
 ### Storage
 
-- **4 × Discover AES Rackmount 48-48-5120** LiFePO4 modules
+- **4 × Discover AES Rackmount 48-48-5120-H** LiFePO4 modules
 - **400 Ah / 20.48 kWh nominal bank capacity**
 - Closed-loop battery control through **LYNK II → Xanbus → Schneider**
 - Individual battery telemetry available through LYNK ACCESS
@@ -161,7 +161,7 @@ The preferred strategy is therefore:
 
 ### Selected expansion
 
-Plan one matching 48-48-5120 and the breaker-equipped 950-0049 for all
+Plan one matching 48-48-5120-H and the breaker-equipped 950-0049 for all
 five battery branches. The house has no generator connection. The target
 adds 4.608 kWh nominal DC above the 10% operating floor from full.
 Keep the existing bank as the operational baseline until the installer

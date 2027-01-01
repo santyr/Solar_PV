@@ -8,7 +8,7 @@
 ```text
 PV array -> Schneider MPPT 60-150 -> 51.2 V DC bus
                                          |
-4 x Discover AES 48-48-5120 -> Lynx Power In -> XW Pro 6848 -> 120/240 V loads
+4 x Discover AES 48-48-5120-H -> Lynx Power In -> XW Pro 6848 -> 120/240 V loads
           |
           +-- AEbus -- LYNK II -- Xanbus -- XW Pro / MPPT / InsightHome
 ```
@@ -98,7 +98,7 @@ and procurement gates](../operations/lynx-power-in-m8-mega-fuse-conversion.md).
 
 | Component | Current state | Evidence status |
 |---|---|---|
-| Battery | 4 × Discover AES Rackmount 48-48-5120, LiFePO4 | Current handoff plus live BMS telemetry |
+| Battery | 4 × Discover AES Rackmount 48-48-5120-H, LiFePO4 | Heated variant confirmed by operator, 2027-01-01 |
 | Bank | 400 Ah / 20.48 kWh nominal | Model/count and live Schneider bank capacity |
 | BMS gateway | LYNK II, AEbus battery side, Xanbus Schneider side | Commissioning record and live telemetry |
 | Inverter | Schneider XW Pro 6848 NA, split phase | Live Thing/telemetry and repository record |

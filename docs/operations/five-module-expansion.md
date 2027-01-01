@@ -1,7 +1,7 @@
 # Five-module expansion and Discover 950-0049
 
 **Decision · 2027-01-01** — Plan one additional Discover AES Rackmount
-48-48-5120 and a breaker-equipped 950-0049 for all five branches. No
+48-48-5120-H and a breaker-equipped 950-0049 for all five branches. No
 purchase, installation or settings change is recorded here. The generator
 has no house connection. Model zero generator energy for household loads
 and battery charging, including during maintenance.
@@ -22,9 +22,13 @@ estimates. Neither household AC runtime nor additional PV is guaranteed.
 The same energy deficit takes roughly the same energy to replace. A deeper
 draw into the extra reserve requires additional generation.
 
+The owner intends to install the system. Use the [owner installation checklist](five-module-installation.md)
+for site measurements, protection review and commissioning. Both manufacturers
+specify qualified personnel for electrical work.
+
 ## Before ordering
 
-1. **Module match.** Request one 48-48-5120 (900-0062). Have Discover or
+1. **Module match.** Request one heated 48-48-5120-H (900-0067). Have Discover or
    its authorized supplier check existing serials, build dates, firmware,
    health and proposed new stock for parallel expansion and warranty
    coverage. Keep identifiers private. Obtain a matching and balancing
@@ -42,8 +46,8 @@ draw into the extra reserve requires additional generation.
    relief and actual factory cable reach to every module. Existing 2 m
    M8 cable reach does not demonstrate fit. Resolve layout before ordering.
 4. **Installed quote.** Include freight, mounting supports, grounding,
-   network cable, power-conversion conductors and lugs, any required
-   protection, permits, labor, commissioning and outage provisions. Obtain
+   network cable, power-conversion conductors and lugs, output fuses and holders,
+   permits, any specialist support, commissioning and outage provisions. Obtain
    the complete cost before committing funds.
 
 ## Electrical design review

@@ -2,7 +2,7 @@
 
 ## Current truths
 
-- The installed bank is four Discover AES Rackmount 48-48-5120 modules in
+- The installed bank is four Discover AES Rackmount 48-48-5120-H modules in
   parallel: 400 Ah and 20.48 kWh nominal.
 - The generator has no house connection. Assume zero generator backup or
   charging. The [fifth module and 950-0049](docs/operations/five-module-expansion.md)
