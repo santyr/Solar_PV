@@ -100,7 +100,13 @@ deduplicated JSON below:
 ```text
 ~/.local/state/earthship-energy/pending-events/
 ~/.local/state/earthship-energy/reports/YYYY-MM/energy-monthly.json
+~/.local/state/earthship-energy/reports/YYYY-MM/qualified-power-monthly.json
 ```
+
+The monthly job writes one of these reports. With `--power-evidence-policy`
+it runs `report power` and writes `qualified-power-monthly.json`. Otherwise
+it runs `report monthly` and writes `energy-monthly.json`. Check the pending
+event and report digest before comparing months.
 
 Codex processes these during an attended review and verifies the conclusion
 from the named report/query. Routine timer results remain in

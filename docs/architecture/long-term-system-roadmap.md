@@ -2,8 +2,8 @@
 
 **Status:** Living planning document  
 **Planning horizon:** 2026–2040+  
-**Last updated:** 2026-10-26  
-**Revision note:** Preserved the 2035 Schneider support horizon; added the operator's low-cost Lynx Power In M8 MEGA-fuse conversion record and explicit Victron true off-grid split-phase qualification.
+**Last updated:** 2027-01-01  
+**Revision note:** Refined the winter storage decision and recovery criteria.
 
 **Companion documents:**
 - [Current system](current-system.md) — verified installed-system baseline
@@ -113,21 +113,26 @@ A first-order winter estimate, based on longer nights and the site's winter-opti
 - Reaching **99–100% again on most winter days** is expected if historical site behavior continues
 - The most important stress case is not the winter solstice itself, but an uncommon sequence of **multiple low-solar days without full recovery**
 
-Historically, the site has had relatively few events requiring two or more days to return the battery bank to full. The 2026–2027 winter will provide the first direct validation with the Discover bank.
+Historically, the site has had relatively few events requiring two or more days to return the battery bank to full. The first Discover validation window runs from November 2026 through March 2027.
 
 ### Winter validation checkpoint
 
-After sufficient December/January data exists, review:
+Keep four modules as the planning baseline. Review each completed winter
+month and reassess after March. A high share of days reaching 99% can hide
+a long interval between charges. A low morning reading followed by a rapid
+recharge poses a different problem from declining reserves across several days.
 
-1. Daily minimum SOC
-2. Daily maximum SOC
-3. Percentage of days reaching ≥99% SOC
-4. Longest consecutive period without reaching full
-5. Lowest SOC during a multi-day storm event
-6. Daily PV production versus household load
-7. Per-module current sharing and cell-voltage spread
+Use the [winter review procedure](../operations/codex-review-workflows.md#winter-battery-review)
+to distinguish those cases. Include the effort required to defer loads and
+review module current sharing and cell-voltage spread where available.
 
-**Current planning assumption:** a fifth battery is **not required** unless real winter data demonstrates repeated or operationally inconvenient multi-day deficits.
+Study a fifth module if deficits repeatedly approach the operating floor,
+recovery slows under comparable conditions, or managing demand becomes
+burdensome. Replay the same storm and subsequent recharge with four and
+five modules, including deferred work when it resumes. Compare minimum
+reserve, unmet essential demand and time to recover. Extra storage helps
+only to the extent that it can be charged. Keep electrical expansion checks
+separate from the capacity decision.
 
 ---
 

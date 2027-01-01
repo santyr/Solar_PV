@@ -181,9 +181,11 @@ thermal/PV weather inputs, source limitations and chronological evaluation.
 
 ## Current limitations
 
-- The available Discover four-module epoch begins 2026-07-19. A winter report
-  over the current data explicitly returns `insufficient_winter_observations`;
-  summer scenarios must not be presented as winter evidence.
+- The available Discover four-module epoch begins 2026-07-19. Check the requested
+  winter window and the product used. If `report winter` returns
+  `insufficient_winter_observations`, keep that finding scoped to its inputs.
+  Review [qualified winter evidence](codex-review-workflows.md#winter-battery-review)
+  separately. Summer simulations cannot establish winter performance.
 - OpenHAB persists on `everyChange`. Long gaps for unchanged state are expected;
   each daily run now materializes raw row counts, first/last observations,
   explicit companion-authorized coverage, stale intervals, and policy evidence
